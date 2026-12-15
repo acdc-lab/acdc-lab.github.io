@@ -2061,6 +2061,27 @@ a:hover {
   }
 }
 
+.act-grid.act-grid--lead {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 624px;
+  margin-inline: auto;
+}
+
+.act-grid--lead > .act-item {
+  min-width: 0;
+}
+
+.act-grid--lead > .act-item:first-child {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: min(100%, 380px);
+}
+
+.act-grid--lead img {
+  box-sizing: border-box;
+}
+
 /* =========================================================
    新闻详情页 —— 公众号文章式排版
    ========================================================= */

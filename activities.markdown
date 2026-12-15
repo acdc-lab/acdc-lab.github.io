@@ -13,7 +13,7 @@ permalink: /activities/
   {% for act in activities %}
   <div class="act-block">
     <h2 class="act-title">{{ act.title }}<span class="act-date">{{ act.date | date: "%Y年%-m月" }}</span></h2>
-    <div class="act-grid">
+    <div class="act-grid{% if act.layout == 'lead' %} act-grid--lead{% endif %}">
       {% for p in act.photos %}
       <figure class="act-item">
         <img src="{{ p.img | relative_url }}" alt="{{ p.caption | default: act.title }}" loading="lazy" decoding="async">

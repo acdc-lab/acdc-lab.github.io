@@ -5,6 +5,7 @@
 #   title_en  活动标题（英文页显示；不填则英文页也用 title）
 #   date      日期，必须写完整的 YYYY-MM-DD（显示时只取到「年月」，
 #             日不确定就随便填个 01，页面上不会显示出来）
+#   layout    可选；lead 表示首图居中、其余图片成对排列
 #   photos    照片列表，每张：
 #     img         图片路径（放在 assets/img/activities/<活动名>/ 下）
 #     caption     图片说明（中文页显示，可选）
@@ -15,6 +16,7 @@
 - title: NeurIPS 2026 · 澳大利亚悉尼
   title_en: NeurIPS 2026 · Sydney, Australia
   date: "2026-12-08"
+  layout: lead
   photos:
     - img: /assets/img/activities/2026-12-neurips/conference.jpg
       caption: NeurIPS 2026 悉尼会场
