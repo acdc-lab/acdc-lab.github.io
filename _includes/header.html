@@ -1,29 +1,60 @@
+{% assign paths = '/,/news/,/research/,/publications/,/activities/,/members/,/recruit/' | split: ',' %}
+{% if page.lang == 'en' %}
+  {% assign prefix = '/en' %}
+  {% assign labels = 'Home,News,Research,Publications,Activities,People,Join Us' | split: ',' %}
+  {% assign alternate = page.url | remove_first: '/en' %}
+{% else %}
+  {% assign prefix = '' %}
+  {% assign labels = '首页,新闻,研究,相关成果,活动,成员,招生' | split: ',' %}
+  {% assign alternate = '/en' | append: page.url %}
+{% endif %}
+{% if page.layout == 'post' %}
+  {% comment %}Translations share a filename, but not necessarily a permalink.{% endcomment %}
+  {% assign translation = site.posts | where: 'slug', page.slug | where_exp: 'item', 'item.lang != page.lang' | first %}
+  {% if translation %}{% assign alternate = translation.url %}{% endif %}
+{% endif %}
 <header class="site-header">
   <div class="header-inner">
-    <div class="header-left">
+    <a class="header-left" href="{{ prefix | append: '/' | relative_url }}">
       <img src="{{ '/assets/img/logo.png' | relative_url }}" alt="ACDC" class="logo-img">
-      <span class="logo-affiliation">Advanced Cross-media Data Computing Group @BUPT</span>
-    </div>
-    <nav class="header-nav">
-      {% if page.lang == 'en' %}
-      <a href="{{ '/en/' | relative_url }}">Home</a>
-      <a href="{{ '/en/news/' | relative_url }}">News</a>
-      <a href="{{ '/en/research/' | relative_url }}">Research</a>
-      <a href="{{ '/en/publications/' | relative_url }}">Publications</a>
-      <a href="{{ '/en/activities/' | relative_url }}">Activities</a>
-      <a href="{{ '/en/members/' | relative_url }}">People</a>
-      <a href="{{ '/en/recruit/' | relative_url }}">Join Us</a>
-      <a class="lang-switch" href="{{ page.url | remove_first: '/en' | relative_url }}">中文</a>
-      {% else %}
-      <a href="{{ '/' | relative_url }}">首页</a>
-      <a href="{{ '/news/' | relative_url }}">新闻</a>
-      <a href="{{ '/research/' | relative_url }}">研究</a>
-      <a href="{{ '/publications/' | relative_url }}">相关成果</a>
-      <a href="{{ '/activities/' | relative_url }}">活动</a>
-      <a href="{{ '/members/' | relative_url }}">成员</a>
-      <a href="{{ '/recruit/' | relative_url }}">招生</a>
-      <a class="lang-switch" href="{{ '/en' | append: page.url | relative_url }}">EN</a>
-      {% endif %}
+      <span class="logo-affiliation">Advanced Cross-media Data Computing Group <strong>@BUPT</strong></span>
+    </a>
+    <a class="lang-switch" href="{{ alternate | relative_url }}">{% if page.lang == 'en' %}中文{% else %}EN{% endif %}</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav"
+            aria-label="{% if page.lang == 'en' %}Menu{% else %}菜单{% endif %}" hidden>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="M4 5h16M4 12h16M4 19h16"/>
+        <path d="M18 6 6 18M6 6l12 12"/>
+      </svg>
+    </button>
+    <nav id="main-nav" class="header-nav">
+      {% for path in paths %}
+        {% assign target = prefix | append: path %}
+        <a href="{{ target | relative_url }}"{% if page.url == target %} aria-current="page"{% elsif page.layout == 'post' and path == '/news/' %} aria-current="location"{% endif %}>{{ labels[forloop.index0] }}</a>
+      {% endfor %}
     </nav>
   </div>
 </header>
+<script>
+  (() => {
+    const header = document.querySelector('.site-header');
+    const toggle = header.querySelector('.nav-toggle');
+    const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
+    const close = () => toggle.setAttribute('aria-expanded', 'false');
+    toggle.hidden = false;
+    toggle.addEventListener('click', () => toggle.setAttribute('aria-expanded', String(!isOpen())));
+    document.addEventListener('click', event => {
+      if (!toggle.contains(event.target)) close();
+    });
+    header.addEventListener('focusout', event => {
+      if (event.relatedTarget && !header.contains(event.relatedTarget)) close();
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && isOpen()) {
+        close();
+        toggle.focus();
+      }
+    });
+    window.matchMedia('(max-width: 800px)').addEventListener('change', close);
+  })();
+</script>

@@ -8,14 +8,14 @@ title: 首页
 
   <!-- Hero / restrained immersive background + pure typography -->
   <section class="acdc-hero acdc-hero-simple" aria-label="ACDC Lab">
-    {% include hero-particles.html %}
+    {% include hero-city.html %}
     <div class="acdc-hero-simple-inner">
       {% include hero-wordmark.html %}
       <p class="acdc-hero-subtitle-en">Advanced Cross-media Data Computing Group</p>
-      <p class="acdc-hero-lead">跨媒体数据计算 · <span class="acdc-hero-lead-accent">探索智能，连接世界</span></p>
+      <p class="acdc-hero-lead">跨媒体数据计算<span class="acdc-lead-separator"> · </span><span class="acdc-hero-lead-accent">探索智能，连接世界</span></p>
       <p class="acdc-hero-desc">
-        聚焦社交媒体与数据挖掘、人工智能应用、多模态学习与大模型等前沿方向，
-        致力于数据驱动的智能计算与应用创新。
+        聚焦社交媒体与数据挖掘、<span>人工智能应用</span>、多模态学习与<span>大模型</span>等前沿方向，
+        <span>致力于</span>数据驱动的智能计算与应用创新。
       </p>
 
       <div class="acdc-hero-actions">
@@ -25,18 +25,20 @@ title: 首页
     </div>
   </section>
 
+  {% include latest-news.html %}
+
   <!-- Team introduction -->
   <section class="acdc-section acdc-intro-section">
+    <div class="acdc-section-head">
+      <h2>团队简介</h2>
+      <p class="acdc-eyebrow">Group Introduction</p>
+    </div>
     <div class="acdc-intro-card">
       <div class="acdc-faculty-photo">
         <img src="{{ '/assets/img/members/jpchen.png' | relative_url }}" alt="陈晋鹏">
       </div>
 
       <div class="acdc-intro-content">
-        <div class="acdc-section-head acdc-section-head-inline">
-          <h2>团队简介</h2>
-          <p class="acdc-eyebrow">GROUP INTRODUCTION</p>
-        </div>
 
         <p>
           ACDC团队负责人 <strong>陈晋鹏</strong>，北京邮电大学计算机学院（国家示范性软件学院）副教授，博士生导师，数智化部副部长。
@@ -72,12 +74,11 @@ title: 首页
   <section class="acdc-section acdc-research-section">
     <div class="acdc-section-head">
       <h2>研究方向</h2>
-      <p class="acdc-eyebrow">MAIN RESEARCH</p>
+      <p class="acdc-eyebrow">Main Research</p>
     </div>
 
     <div class="acdc-research-cards">
       <article class="acdc-research-card">
-        <div class="acdc-card-number">01</div>
         <div class="acdc-card-copy">
           <h3>推荐系统</h3>
           <p>面向大规模数据的个性化推荐方法研究，包括召回、排序、多样性与可解释性等关键问题。</p>
@@ -87,7 +88,6 @@ title: 首页
       </article>
 
       <article class="acdc-research-card">
-        <div class="acdc-card-number">02</div>
         <div class="acdc-card-copy">
           <h3>多模态学习</h3>
           <p>探索文本、图像、视频、音频等多模态数据的表示学习与融合建模，助力跨模态理解与生成。</p>
@@ -97,7 +97,6 @@ title: 首页
       </article>
 
       <article class="acdc-research-card">
-        <div class="acdc-card-number">03</div>
         <div class="acdc-card-copy">
           <h3>多智能体学习</h3>
           <p>研究多智能体协作与博弈、强化学习与决策优化，面向复杂场景的智能体系统建模与应用。</p>

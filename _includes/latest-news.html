@@ -1,0 +1,31 @@
+{% assign updates = site.categories.news %}
+{% if page.lang == 'en' %}
+  {% assign updates = updates | where_exp: 'item', 'item.lang == "en"' %}
+{% else %}
+  {% assign updates = updates | where_exp: 'item', 'item.lang != "en"' %}
+{% endif %}
+{% if updates.size > 0 %}
+<section class="acdc-section latest-news" aria-labelledby="updates-title">
+  <div class="acdc-section-head">
+    {% if page.lang == 'en' %}
+    <h2 id="updates-title">Latest News</h2>
+    {% else %}
+    <h2 id="updates-title">最新动态</h2>
+    <p class="acdc-eyebrow" lang="en">Latest News</p>
+    {% endif %}
+  </div>
+  <ul role="list">
+    {% for item in updates limit:5 %}
+    <li>
+      <a class="update-link" href="{{ item.url | relative_url }}">
+        <time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: '%Y.%m.%d' }}</time>
+        {% if item.venue %}<span class="news-venue">{{ item.venue | escape }}</span>{% endif %}
+        <span class="update-title">{{ item.title | escape }}</span>
+        <span class="update-arrow" aria-hidden="true">→</span>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+  <a class="all-news" href="{% if page.lang == 'en' %}{{ '/en/news/' | relative_url }}{% else %}{{ '/news/' | relative_url }}{% endif %}">{% if page.lang == 'en' %}All news{% else %}全部新闻{% endif %} <span aria-hidden="true">→</span></a>
+</section>
+{% endif %}

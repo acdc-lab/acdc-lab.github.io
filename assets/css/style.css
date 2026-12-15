@@ -1,4 +1,22 @@
 /* --- 页面整体布局：保证页脚在最底 --- */
+:root {
+  --ink: #193348;
+  --muted: #50677b;
+  --accent: #1169a9;
+  --line: #dce6ee;
+  --paper: #f3f8fc;
+  --radius: 8px;
+}
+
+html {
+  scroll-padding-top: 90px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
 html, body {
   height: 100%;
   margin: 0;
@@ -12,8 +30,8 @@ body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
                Arial, "Noto Sans", sans-serif;
   line-height: 1.6;
-  color: #333;
-  background-color: #f5f8f7; /* 浅灰绿色底 */
+  color: var(--ink);
+  background: #fff;
 }
 
 /* 统一容器宽度 */
@@ -31,92 +49,14 @@ a:hover {
   text-decoration: underline;
 }
 
-/* --- 顶部导航：单行紧凑 --- */
-.site-header {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 1000;
-  background: #ffffff;
-  border-bottom: 1px solid #e0e5e3;
-}
-.header-inner {
-  max-width: 100%;
-  margin: 0 auto;
-  padding: 0 20px;
-  height: 60px;
-  display: flex;
-  align-items: center;
-  flex-wrap: nowrap;
-  overflow: hidden;
-}
-.header-left {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex: 0 1 auto;
-  min-width: 0;
-  overflow: hidden;
-}
-.logo-img {
-  height: 46px;
-  width: auto;
-  flex-shrink: 0;
-}
-.logo-affiliation {
-  font-size: 15px;
-  font-weight: 600;
-  color: #5a6b7a;
-  letter-spacing: 0.02em;
-  padding-left: 10px;
-  border-left: 2px solid #d0d8d5;
-  font-family: "Georgia", "Times New Roman", serif;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.header-nav {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  flex-shrink: 0;
-  margin-left: auto;
-}
-.header-nav a {
-  color: #555;
-  font-size: 14px;
-  font-weight: 500;
-  text-decoration: none;
-  white-space: nowrap;
-  transition: color 0.15s ease;
-}
-.header-nav a:hover {
-  color: #20b2aa;
-  text-decoration: none;
-}
-
-/* 窄屏：隐藏组名，只保留logo+导航 */
-@media (max-width: 950px) {
-  .logo-affiliation { display: none; }
-  .header-nav { gap: 14px; }
-  .header-nav a { font-size: 13px; }
-}
-@media (max-width: 600px) {
-  .header-inner { padding: 0 10px; }
-  .header-nav { gap: 8px; }
-  .header-nav a { font-size: 12px; }
-}
-
-/* --- 主体内容区域 --- */
-/* 由于header是fixed，正文需要上内边距把内容往下推开 */
 .page-content {
   flex: 1;
-  max-width: 1500px;
   width: 100%;
-  margin: 0 auto;
-  padding: 100px 16px 40px; /* 顶部预留: 单行header(56) + 余量 */
-  text-align: center;
+  padding-top: 88px;
+  background:
+    linear-gradient(120deg, #d9eafa 0%, transparent 38%, #d9f1f680 85%, transparent),
+    linear-gradient(165deg, #f5faff 12%, #e4effa 56%, #f3f9fe 88%);
+  background-attachment: fixed;
 }
 
 /* ===== Hero Banner (全屏视差) ===== */
@@ -270,18 +210,26 @@ a:hover {
   margin: 32px 0 16px;
 }
 
-/* --- 页脚固定在最底 --- */
 .site-footer {
-  background-color: #eef2f1;
-  border-top: 1px solid #d9dfdd;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
   font-size: 14px;
-  color: #666;
 }
+
 .footer-inner {
-  max-width: 1500px;
+  max-width: 1080px;
   margin: 0 auto;
-  padding: 24px 16px;
-  text-align: center;
+  padding: 24px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+}
+
+.footer-inner p { margin: 0; }
+
+@media (max-width: 680px) {
+  .footer-inner { flex-direction: column; text-align: center; font-size: 13px; }
 }
 
 /* ====== 研究方向区域 ====== */
@@ -538,12 +486,8 @@ a:hover {
                "Helvetica Neue", Arial, "Noto Sans", sans-serif;
 }
 
-.people-block {
-  padding: 24px 0 32px;
-}
-
 .people-block + .people-block {
-  border-top: 1px solid #cfdce7;
+  margin-top: 24px;
 }
 
 .people-block-head {
@@ -832,17 +776,17 @@ a:hover {
 
 /* 正文区域 */
 .recruit-body {
-  max-width: 1000px;
+  max-width: 820px;
   margin: 0 auto;
-  color: #2b2b2b;
+  color: var(--ink);
   font-weight: 400;
 }
 
 .recruit-paragraph {
   margin-bottom: 20px;
-  color: #2b2b2b;
-  line-height: 1.7;
-  font-size: 18px;
+  color: #33495b;
+  line-height: 1.85;
+  font-size: 17px;
 }
 
 /* 链接和关键词 */
@@ -965,9 +909,10 @@ a:hover {
   text-underline-offset: 4px;
 }
 
-.pub-year-block {
-  margin-bottom: 36px;
+.pub-year-block + .pub-year-block {
+  margin-top: 24px;
 }
+.pub-entry:last-child { padding-bottom: 0; }
 .pub-year {
   margin: 0;
   padding-bottom: 8px;
@@ -1022,38 +967,60 @@ a:hover {
 }
 
 /* ===== 统一页面标题组件 ===== */
-.page-header {
+.page-header,
+.acdc-section-head {
   text-align: center;
-  margin-bottom: 18px;
+  margin: 0 0 24px;
 }
-.page-header-title {
+.page-header-title,
+.acdc-section-head h2 {
   margin: 0;
   font-size: 30px;
-  font-weight: 600;
+  font-weight: 650;
   line-height: 1.25;
   letter-spacing: 0;
-  color: #253b4f;
+  color: var(--ink);
 }
-.page-header-subtitle {
-  margin: 3px 0 0;
-  color: #546a80;
+.page-header-subtitle,
+.acdc-section-head .acdc-eyebrow {
+  margin: 4px 0 0;
+  color: var(--muted);
   font-size: 14px;
   font-weight: 500;
-  line-height: 1.5;
+  line-height: 1.45;
 }
-/* ===== 统一子页面内容区宽度 ===== */
+
 .page-section {
   max-width: 1100px;
   margin: 0 auto;
-  padding: 16px 16px 80px;
-  color: #1a1a1a;
-  line-height: 1.6;
+  padding: 20px 24px 72px;
+  color: var(--ink);
+  line-height: 1.7;
 }
 
-@media (max-width: 760px) {
-  .page-section { padding-top: 30px; }
-  .page-header { margin-bottom: 16px; }
-  .page-header-title { font-size: 28px; }
+@media (max-width: 800px) {
+  .page-section { padding: 4px 18px 52px; }
+  .page-header, .acdc-section-head { margin-bottom: 18px; }
+  .page-header-title, .acdc-section-head h2 { font-size: 26px; }
+}
+
+/* Keep the glass behind each group, not each individual entry. */
+.page-section :is(.news-list, .rsx-block, .pub-year-block, .act-block, .people-block, .recruit-body) {
+  padding: 24px 28px;
+  border-radius: var(--radius);
+  overflow-wrap: anywhere;
+}
+
+.page-section .news-list { padding-block: 6px; }
+.recruit-body > :first-child { margin-top: 0; }
+.recruit-body > :last-child { margin-bottom: 0; }
+
+@media (max-width: 800px) {
+  .page-content .page-section { padding-inline: 12px; }
+  .page-section :is(.news-list, .rsx-block, .pub-year-block, .act-block, .people-block, .recruit-body) {
+    padding: 18px 14px;
+  }
+  .page-section .news-list { padding-block: 0; }
 }
 
 /* ===== News / 新闻 ===== */
@@ -1149,8 +1116,7 @@ a:hover {
 .rsx-dots{font-size:20px;letter-spacing:.2em;color:#1f252b;line-height:1;}
 .rsx-line{width:140px;height:4px;background:#1f252b;border-radius:2px;}
 
-.rsx-block{margin-top:36px;}
-.rsx-block + .rsx-block{border-top:1px solid #cfdce7;padding-top:24px;}
+.rsx-block + .rsx-block { margin-top: 24px; }
 .rsx-subtitle{font-size:26px;font-weight:700;margin:0 0 6px;}
 .rsx-sub-underline{width:42px;height:3px;background:#39779f;border-radius:2px;margin:6px 0 18px;}
 
@@ -1192,43 +1158,6 @@ a:hover {
    Only CSS/Markdown changed; existing image assets are reused.
    ========================================================= */
 
-.header-nav a {
-  position: relative;
-  color: #273142;
-}
-
-.header-nav a:hover {
-  color: #145f9f;
-}
-
-.header-nav a:first-child::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -20px;
-  height: 2px;
-  background: #173a5e;
-  border-radius: 999px;
-}
-
-/* 语言切换按钮 */
-.lang-switch {
-  display: inline-block;
-  margin-left: 4px;
-  padding: 4px 12px;
-  border: 1px solid #d5dce1;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 600;
-  color: #273142;
-  background: #fff;
-  transition: all .15s ease;
-}
-.lang-switch:hover {
-  border-color: #145f9f;
-  color: #145f9f;
-}
 
 .acdc-home {
   width: 100vw;
@@ -1268,19 +1197,6 @@ a:hover {
     linear-gradient(135deg, #edf5ff 0%, #f9fbfd 56%, #e8f0fa 100%);
 }
 
-.acdc-hero::after {
-  content: "";
-  position: absolute;
-  inset: auto -8vw -120px -8vw;
-  height: 420px;
-  z-index: -1;
-  opacity: .48;
-  background:
-    radial-gradient(circle at 18px 18px, rgba(35,88,144,.26) 1.5px, transparent 2px);
-  background-size: 26px 26px;
-  mask-image: linear-gradient(to top, #000, transparent);
-  transform: rotate(-2deg);
-}
 
 .acdc-hero-noise {
   position: absolute;
@@ -1292,14 +1208,6 @@ a:hover {
     radial-gradient(ellipse at 70% 85%, rgba(26,80,140,.14), transparent 48%);
 }
 
-.acdc-eyebrow {
-  margin: 0 0 12px;
-  color: #396f9e;
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-}
 
 .acdc-hero h1 {
   margin: 0;
@@ -1571,28 +1479,6 @@ a:hover {
   padding: 76px 0 0;
 }
 
-.acdc-section-head {
-  margin-bottom: 26px;
-}
-
-.acdc-section-head h2 {
-  margin: 0;
-  color: #111827;
-  font-size: clamp(36px, 4vw, 56px);
-  line-height: 1.05;
-  letter-spacing: -.05em;
-  font-weight: 760;
-}
-
-.acdc-section-head h2::after {
-  content: "";
-  display: block;
-  width: 34px;
-  height: 4px;
-  margin-top: 16px;
-  border-radius: 999px;
-  background: #1f6eaa;
-}
 
 .acdc-intro-card {
   display: grid;
@@ -1697,17 +1583,6 @@ a:hover {
   box-shadow: 0 34px 80px rgba(21,44,73,.14);
 }
 
-.acdc-card-number {
-  width: 44px;
-  height: 44px;
-  display: grid;
-  place-items: center;
-  border-radius: 999px;
-  background: #e5f0ff;
-  color: #226db3;
-  font-size: 14px;
-  font-weight: 800;
-}
 
 .acdc-card-copy h3 {
   margin: 28px 0 12px;
@@ -1833,10 +1708,6 @@ a:hover {
   box-shadow: 0 -16px 0 -5px #264966;
 }
 
-.site-footer {
-  background: rgba(255,255,255,.86);
-  border-top: 1px solid rgba(210,219,230,.72);
-}
 
 @media (max-width: 1080px) {
   .acdc-hero,
@@ -1927,60 +1798,11 @@ a:hover {
     url('../img/hero-bg.jpg') center / cover no-repeat;
 }
 
-/* =========================================================
-   Glassmorphism on subpages
-   - soft gradient page background so cards have color to blur
-   - frosted panels for news / research / members / pubs / recruit
-   ========================================================= */
-
-/* 子页面背景：淡淡的径向光斑，玻璃卡片模糊的就是它 */
-.page-content {
-  background:
-    radial-gradient(circle at 8% 6%, rgba(102,154,214,.14), transparent 34%),
-    radial-gradient(circle at 92% 20%, rgba(122,190,238,.12), transparent 38%),
-    radial-gradient(circle at 46% 92%, rgba(163,203,241,.11), transparent 42%),
-    linear-gradient(180deg, #f8fbfd 0%, #eef4fa 42%, #f8fbfd 100%);
-}
-
-/* 招生页正文面板 */
-.recruit-body {
-  background: rgba(255,255,255,.50);
-  border: 1px solid rgba(255,255,255,.42);
-  border-radius: 20px;
-  padding: 30px 34px;
-  backdrop-filter: blur(14px) saturate(150%);
-  -webkit-backdrop-filter: blur(14px) saturate(150%);
-  box-shadow:
-    0 14px 40px rgba(21,44,73,.07),
-    inset 0 1px 0 rgba(255,255,255,.9);
-}
-
-/* 新闻详情页 */
-.post-content {
-  max-width: 1100px;
-  margin: 0 auto;
-  text-align: left;
-  background: rgba(255,255,255,.55);
-  border: 1px solid rgba(255,255,255,.45);
-  border-radius: 20px;
-  padding: 34px 38px;
-  backdrop-filter: blur(14px) saturate(150%);
-  -webkit-backdrop-filter: blur(14px) saturate(150%);
-  box-shadow:
-    0 14px 40px rgba(21,44,73,.07),
-    inset 0 1px 0 rgba(255,255,255,.9);
-}
-
-/* 小屏适配：面板内边距收窄 */
-@media (max-width: 680px) {
-  .recruit-body { padding: 20px 16px; }
-  .post-content { padding: 22px 18px; }
-}
 
 /* =========================================================
    Activities / 活动照片墙
    ========================================================= */
-.act-block { margin-bottom: 44px; }
+.act-block + .act-block { margin-top: 24px; }
 .act-title { font-size: 24px; font-weight: 700; margin: 0 0 14px; color: #273142; text-align: center; }
 .act-date { font-size: 14px; font-weight: 500; color: #8a959e; margin-left: 12px; }
 /* flex 而非 grid：一行不满时（如只有 2 张）能整体居中，尺寸与三列时一致 */
@@ -2002,12 +1824,12 @@ a:hover {
   aspect-ratio: 4 / 3;
   object-fit: cover;
   display: block;
-  border-radius: 12px;
-  border: 1px solid rgba(255,255,255,.8);
-  box-shadow: 0 6px 18px rgba(21,44,73,.08);
+  box-sizing: border-box;
+  border-radius: var(--radius);
+  box-shadow: 0 2px 8px rgba(21,44,73,.06);
   transition: transform .2s ease, box-shadow .2s ease;
 }
-.act-item:hover img { transform: scale(1.02); box-shadow: 0 12px 30px rgba(21,44,73,.16); }
+.act-item:hover img { transform: scale(1.01); box-shadow: 0 4px 14px rgba(21,44,73,.10); }
 .act-item figcaption {
   margin-top: 6px;
   font-size: 13.5px;
@@ -2087,28 +1909,29 @@ a:hover {
    ========================================================= */
 .wx-article{
   width: 100%;
-  background: #ffffff;
-  padding: 44px 0 72px;
+  padding: 20px 0 72px;
   text-align: left;
 }
 
 /* 阅读栏：居中，两侧留白 */
 .wx-inner{
   box-sizing: border-box;
-  width: 100%;
+  --glass-opacity: 76%;
+  width: calc(100% - 32px);
   max-width: 760px;
   margin: 0 auto;
-  padding: 0 40px;
+  padding: 32px 40px;
+  border-radius: var(--radius);
 }
 
 /* ---- 标题 ---- */
 .wx-title{
   margin: 0 0 18px;
-  font-size: clamp(24px, 3vw, 31px);
+  font-size: 28px;
   line-height: 1.45;
-  font-weight: 700;
-  letter-spacing: .2px;
-  color: #111111;
+  font-weight: 650;
+  letter-spacing: 0;
+  color: var(--ink);
   text-align: left;
   word-break: break-word;
 }
@@ -2127,7 +1950,7 @@ a:hover {
   font-weight: 500;
 }
 .wx-date{
-  color: #9aa0a6;
+  color: var(--muted);
 }
 
 /* ---- 分隔线（中间一个点） ---- */
@@ -2260,10 +2083,11 @@ a:hover {
 
 @media (max-width: 680px){
   .wx-article{
-    padding: 30px 0 48px;
+    padding: 4px 0 48px;
   }
   .wx-inner{
-    padding: 0 22px;
+    width: calc(100% - 24px);
+    padding: 20px 14px;
   }
   .wx-title{
     font-size: 22px;
@@ -2284,10 +2108,6 @@ a:hover {
   }
 }
 
-/* 新闻详情页：整页白底，避免正文下方露出渐变 */
-.page-content.page-content--post{
-  background: #ffffff;
-}
 
 /* 访客地图挂件（FlagCounter） */
 .visitor-map{
@@ -2299,9 +2119,8 @@ a:hover {
   margin-bottom: 8px;
   font-size: 11px;
   font-weight: 600;
-  letter-spacing: .18em;
-  text-transform: uppercase;
-  color: #9aa0a6;
+  letter-spacing: 0;
+  color: var(--muted);
 }
 .visitor-map img{
   display: inline-block;

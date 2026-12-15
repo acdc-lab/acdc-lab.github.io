@@ -10,11 +10,11 @@ permalink: /en/
 
   <!-- Hero / restrained immersive background + pure typography -->
   <section class="acdc-hero acdc-hero-simple" aria-label="ACDC Lab">
-    {% include hero-particles.html %}
+    {% include hero-city.html %}
     <div class="acdc-hero-simple-inner">
       {% include hero-wordmark.html %}
       <p class="acdc-hero-subtitle-en">Advanced Cross-media Data Computing Group</p>
-      <p class="acdc-hero-lead">Cross-media Data Computing · <span class="acdc-hero-lead-accent">Explore Intelligence, Connect the World</span></p>
+      <p class="acdc-hero-lead">Cross-media Data Computing<span class="acdc-lead-separator"> · </span><span class="acdc-hero-lead-accent">Explore Intelligence, Connect the World</span></p>
       <p class="acdc-hero-desc">
         Focusing on social media & data mining, AI applications, multimodal learning and large models,
         we are dedicated to data-driven intelligent computing and applied innovation.
@@ -27,18 +27,20 @@ permalink: /en/
     </div>
   </section>
 
+  {% include latest-news.html %}
+
   <!-- Team introduction -->
   <section class="acdc-section acdc-intro-section">
+    <div class="acdc-section-head">
+      <h2>About the Group</h2>
+      <p class="acdc-eyebrow">Group Introduction</p>
+    </div>
     <div class="acdc-intro-card">
       <div class="acdc-faculty-photo">
         <img src="{{ '/assets/img/members/jpchen.png' | relative_url }}" alt="Jinpeng Chen">
       </div>
 
       <div class="acdc-intro-content">
-        <div class="acdc-section-head acdc-section-head-inline">
-          <h2>About the Group</h2>
-          <p class="acdc-eyebrow">GROUP INTRODUCTION</p>
-        </div>
 
         <p>
           The ACDC group is led by <strong>Prof. Jinpeng Chen</strong>, Associate Professor and Doctoral Advisor
@@ -82,12 +84,11 @@ permalink: /en/
   <section class="acdc-section acdc-research-section">
     <div class="acdc-section-head">
       <h2>Research Directions</h2>
-      <p class="acdc-eyebrow">MAIN RESEARCH</p>
+      <p class="acdc-eyebrow">Main Research</p>
     </div>
 
     <div class="acdc-research-cards">
       <article class="acdc-research-card">
-        <div class="acdc-card-number">01</div>
         <div class="acdc-card-copy">
           <h3>Recommender Systems</h3>
           <p>Personalized recommendation over large-scale data, including retrieval, ranking, diversity, and explainability.</p>
@@ -97,7 +98,6 @@ permalink: /en/
       </article>
 
       <article class="acdc-research-card">
-        <div class="acdc-card-number">02</div>
         <div class="acdc-card-copy">
           <h3>Multimodal Learning</h3>
           <p>Representation learning and fusion modeling of text, image, video, and audio for cross-modal understanding and generation.</p>
@@ -107,7 +107,6 @@ permalink: /en/
       </article>
 
       <article class="acdc-research-card">
-        <div class="acdc-card-number">03</div>
         <div class="acdc-card-copy">
           <h3>Multi-Agent Learning</h3>
           <p>Multi-agent collaboration and game theory, reinforcement learning and decision optimization for complex intelligent agent systems.</p>
