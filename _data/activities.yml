@@ -12,6 +12,20 @@
 #
 # 加新活动：把照片放进 assets/img/activities/<活动名>/，照着下面复制一段改就行。
 
+- title: NeurIPS 2026 · 澳大利亚悉尼
+  title_en: NeurIPS 2026 · Sydney, Australia
+  date: "2026-12-08"
+  photos:
+    - img: /assets/img/activities/2026-12-neurips/conference.jpg
+      caption: NeurIPS 2026 悉尼会场
+      caption_en: NeurIPS 2026 conference venue in Sydney
+    - img: /assets/img/news/2026-12-neurips-sydney/dssnet.jpg
+      caption: 王涛同学介绍 DSSNet 海报
+      caption_en: Tao Wang presents the DSSNet poster
+    - img: /assets/img/news/2026-12-neurips-sydney/agenttailor.jpg
+      caption: 杨臻烨同学介绍 AgentTailor 海报
+      caption_en: Zhenye Yang presents the AgentTailor poster
+
 - title: ICDM26·中国沈阳
   title_en: ICDM26 · Shenyang, China
   date: "2026-11-12"
